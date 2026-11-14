@@ -95,47 +95,100 @@ const fonts = [
   { name: 'WildScript', family: 'WildScript' },
 ]
 
+// Her özel font için, o fontta bulunmayan Türkçe harflerde kullanılacak
+// benzer karakterli yardımcı font. Tarayıcı bunu yalnızca eksik gliflerde kullanır.
+// Böylece Ş/Ö/Ü gibi harflerin aksanları ayrı katman olarak kaymaz.
+const turkishFallbackByFont = {
+  Alexa: 'Allura',
+  Amanda: 'Great Vibes',
+  Amsterdam: 'Parisienne',
+  Austin: 'Yellowtail',
+  Avante: 'Josefin Sans',
+  Barcelona: 'Dancing Script',
+  Bayview: 'Sacramento',
+  Beachfront: 'Allura',
+  Bellview: 'Sacramento',
+  Buttercup: 'Cookie',
+  Chelsea: 'Great Vibes',
+  ClassicType: 'Libre Baskerville',
+  Freehand: 'Pacifico',
+  Freespirit: 'Yellowtail',
+  Greenworld: 'Lobster',
+  LoveNeon: 'Sora',
+  LoveNote: 'Mrs Saint Delafield',
+  Marquee: 'Bebas Neue',
+  Mayfair: 'Playfair Display',
+  Melbourne: 'Josefin Sans',
+  Monaco: 'Montserrat',
+  NeonGlow: 'Montserrat',
+  NeonLite: 'Sora',
+  Neonscript: 'Great Vibes',
+  Neontrace: 'Sora',
+  NeoTokyo: 'Space Grotesk',
+  Nevada: 'Josefin Sans',
+  NewCursive: 'Qwitcher Grypen',
+  Northshore: 'Yellowtail',
+  Photogenic: 'Alex Brush',
+  Rocket: 'Pacifico',
+  Royalty: 'Parisienne',
+  SciFi: 'Space Mono',
+  Signature: 'Arizonia',
+  Sorrento: 'Cormorant Garamond',
+  Typewriter: 'Space Mono',
+  Venetian: 'Cinzel',
+  Vintage: 'Abril Fatface',
+  Waikiki: 'Lobster',
+  WildScript: 'Dancing Script',
+}
+
+const getFontFamilyStack = (font) => {
+  const primaryFamily = font?.family || 'sans-serif'
+  const fallbackFamily = turkishFallbackByFont[font?.name] || 'Noto Sans'
+  return `"${primaryFamily}", "${fallbackFamily}", sans-serif`
+}
+
+// Custom Neon CDN fontları. Dosya yanıt türleri HAR kaydındaki gerçek MIME türlerine göre ayarlandı.
 const customFontFiles = [
-  ['Alexa', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Alexa.ttf`],
-  ['Amanda', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Amanda.ttf`],
-  ['Amsterdam', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Amsterdam.ttf`],
-  ['Austin', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Austin.ttf`],
-  ['Avante', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Avante.ttf`],
-  ['Barcelona', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Barcelona.ttf`],
-  ['Bayview', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Bayview.ttf`],
-  ['Beachfront', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Beachfront.ttf`],
-  ['Bellview', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Bellview.ttf`],
-  ['Buttercup', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Buttercup.ttf`],
-  ['Chelsea', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Chelsea.ttf`],
-  ['ClassicType', `https://customneon.com.au/create-neon-sign/css/fonts/custom/ClassicType.ttf`],
-  ['Freehand', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Freehand.ttf`],
-  ['Freespirit', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Freespirit.ttf`],
-  ['Greenworld', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Greenworld.ttf`],
-  ['LoveNeon', `https://customneon.com.au/create-neon-sign/css/fonts/custom/LoveNeon.ttf`],
-  ['LoveNote', `https://customneon.com.au/create-neon-sign/css/fonts/custom/LoveNote.ttf`],
-  ['Marquee', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Marquee.ttf`],
-  ['Mayfair', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Mayfair.ttf`],
-  ['Melbourne', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Melbourne.ttf`],
-  ['Monaco', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Monaco.ttf`],
-  ['NeonGlow', `https://customneon.com.au/create-neon-sign/css/fonts/custom/NeonGlow.ttf`],
-  ['NeonLite', `https://customneon.com.au/create-neon-sign/css/fonts/custom/NeonLite.ttf`],
-  ['Neonscript', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Neonscript.ttf`],
-  ['Neontrace', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Neontrace.ttf`],
-  ['NeoTokyo', `https://customneon.com.au/create-neon-sign/css/fonts/custom/NeoTokyo.ttf`],
-  ['Nevada', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Nevada.ttf`],
-  ['NewCursive', `https://customneon.com.au/create-neon-sign/css/fonts/custom/NewCursive.ttf`],
-  ['Northshore', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Northshore.ttf`],
-  ['Photogenic', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Photogenic.ttf`],
-  ['Rocket', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Rocket.ttf`],
-  ['Royalty', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Royalty.ttf`],
-  ['SciFi', `https://customneon.com.au/create-neon-sign/css/fonts/custom/SciFi.ttf`],
-  ['Signature', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Signature.ttf`],
-  ['Sorrento', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Sorrento.ttf`],
-  ['Typewriter', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Typewriter.ttf`],
-  ['Venetian', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Venetian.ttf`],
-  ['Vintage', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Vintage.ttf`],
-  ['Waikiki', `https://customneon.com.au/create-neon-sign/css/fonts/custom/Waikiki.ttf`],
-  ['WildScript', `https://customneon.com.au/create-neon-sign/css/fonts/custom/WildScript.ttf`],
+  ['Alexa', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Alexa.ttf`, 'woff2'], // HAR kaydında görülmedi; CDN adresi henüz doğrulanmadı.
+  ['Amanda', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Amanda.ttf`, 'woff2'],
+  ['Amsterdam', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Amsterdam.ttf`, 'woff2'],
+  ['Austin', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Austin.ttf`, 'woff2'],
+  ['Avante', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Avante.ttf`, 'woff2'],
+  ['Barcelona', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Barcelona.ttf`, 'woff2'],
+  ['Bayview', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Bayview.ttf`, 'woff2'],
+  ['Beachfront', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Beachfront.ttf`, 'woff2'],
+  ['Bellview', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Bellview.ttf`, 'woff2'],
+  ['Buttercup', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Buttercup.ttf`, 'woff2'],
+  ['Chelsea', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Chelsea.ttf`, 'woff2'],
+  ['ClassicType', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/ClassicType.ttf`, 'woff2'],
+  ['Freehand', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Freehand.ttf`, 'woff2'],
+  ['Freespirit', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Freespirit.ttf`, 'woff2'],
+  ['Greenworld', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Greenworld.ttf`, 'woff2'],
+  ['LoveNeon', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Loveneon.ttf`, 'woff2'],
+  ['LoveNote', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/LoveNote.ttf`, 'woff2'],
+  ['Marquee', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Marquee.ttf`, 'woff2'],
+  ['Mayfair', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Mayfair.ttf`, 'woff2'],
+  ['Melbourne', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Melbourne.ttf`, 'woff2'],
+  ['Monaco', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Monaco.ttf`, 'woff2'],
+  ['NeonGlow', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/NeonGlow.otf`, 'opentype'],
+  ['NeonLite', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/NeonLite.ttf`, 'woff2'],
+  ['Neonscript', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Neonscript.ttf`, 'woff2'],
+  ['Neontrace', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Neontrace.ttf`, 'woff2'],
+  ['NeoTokyo', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/NeoTokyo.ttf`, 'woff2'],
+  ['Nevada', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Nevada.ttf`, 'woff2'],
+  ['NewCursive', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/NewCursive.ttf`, 'woff2'],
+  ['Northshore', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Northshore.ttf`, 'woff2'],
+  ['Photogenic', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Photogenic.ttf`, 'woff2'],
+  ['Rocket', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Rocket.ttf`, 'woff2'],
+  ['Royalty', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Royalty.ttf`, 'woff2'],
+  ['SciFi', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/SciFi.ttf`, 'woff2'],
+  ['Signature', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Signature.ttf`, 'woff2'],
+  ['Sorrento', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Sorrento.ttf`, 'woff2'],
+  ['Typewriter', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Typewriter.ttf`, 'woff2'],
+  ['Venetian', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Venetian.ttf`, 'woff2'],
+  ['Vintage', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Vintage.ttf`, 'woff2'],
+  ['Waikiki', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/Waikiki.ttf`, 'woff2'],
+  ['WildScript', `https://cdn.shopify.com/s/files/1/0987/5269/2594/files/WildScript.ttf`, 'woff2'],
 ]
 
 const loadTurkishFallbackFonts = () => {
@@ -160,10 +213,10 @@ const loadCustomFonts = async () => {
     style.id = styleId
     style.textContent = customFontFiles
       .map(
-        ([name, url]) => `
+        ([name, url, format]) => `
           @font-face {
             font-family: '${name}';
-            src: url('${url}') format('truetype');
+            src: url('${url}') format('${format}');
             font-display: block;
             font-style: normal;
             font-weight: 400;
@@ -177,7 +230,7 @@ const loadCustomFonts = async () => {
 
   const loads = customFontFiles.map(async ([name, url]) => {
     try {
-      const face = new FontFace(name, `url(${url}) format("truetype")`, {
+      const face = new FontFace(name, `url("${url}")`, {
         style: 'normal',
         weight: '400',
       })
@@ -994,14 +1047,11 @@ function Designer() {
     }))
   }
 
-  // Türkçe karakterleri doğrudan render et.
-  // Tarayıcı seçili neon fontta karakter yoksa uygun fallback fontuna geçer.
-  // Manuel accent/cedilla katmanları kaldırıldı; böylece Ş/ş, Ü/ü gibi
-  // karakterlerde hizalama ve işaret kayması oluşmaz.
-  const renderTurkishText = (value = '') =>
-    Array.from(value).map((char, index) => (
-      <span key={`${char}-${index}`}>{char}</span>
-    ))
+  // Türkçe harfleri tek Unicode karakteri olarak bırakıyoruz.
+  // Önce seçili neon fontu denenir; o fontta ilgili Türkçe glif yoksa
+  // getFontFamilyStack ile eşleştirilmiş yardımcı font yalnızca o harfi çizer.
+  // Birleşik aksan veya elle konumlandırılmış nokta kullanılmadığı için işaretler kaymaz.
+  const renderTurkishText = (value = '') => value
 
   const handleLogoPointerDown = (event) => {
     if (!design.logo) return
@@ -1144,7 +1194,7 @@ function Designer() {
                     }}
                     style={{
                       color: word.color.value,
-                      fontFamily: `"${word.font.family}", sans-serif`,
+                      fontFamily: getFontFamilyStack(word.font),
                       fontSize: `${fittedFontSize}px`,
                       fontWeight: word.weight,
                       fontStyle: word.italic ? 'italic' : 'normal',
@@ -1409,7 +1459,7 @@ function Designer() {
               <input className="font-search" value={fontSearch} onChange={(event) => setFontSearch(event.target.value)} placeholder="Font ara..." />
               <div className="font-grid">
                 {fontItems.map((font) => (
-                  <button key={font.name} type="button" className={`font-option ${activeWord?.font?.name === font.name ? 'is-active' : ''}`} onClick={() => updateWordFont(font)} style={{ fontFamily: `"${font.family}", sans-serif` }}>
+                  <button key={font.name} type="button" className={`font-option ${activeWord?.font?.name === font.name ? 'is-active' : ''}`} onClick={() => updateWordFont(font)} style={{ fontFamily: getFontFamilyStack(font) }}>
                     <span>{font.name}</span>
                   </button>
                 ))}

@@ -1054,8 +1054,8 @@
   }
 
   .designer-neon__space {
-    width:.85em !important;
-    min-width:.85em !important;
+    width:.1.05em !important;
+    min-width:.1.05em !important;
     white-space:pre !important;
   }
 
