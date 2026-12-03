@@ -30,10 +30,26 @@ function CartProvider({ children }) {
   const [cart, setCart] = useState(loadCart)
 
   useEffect(() => {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(cart),
-    )
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(cart),
+      )
+    } catch {
+      try {
+        const compactCart = cart.map((item) =>
+          typeof item.image === 'string' && item.image.startsWith('data:image/')
+            ? { ...item, image: item.fallbackImage || '' }
+            : item,
+        )
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify(compactCart),
+        )
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
   }, [cart])
 
   const addToCart = (item) => {

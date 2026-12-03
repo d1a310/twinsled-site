@@ -373,6 +373,22 @@
   font-size: 9px;
 }
 
+.checkout-order-preview {
+  width: 100%;
+  margin-bottom: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(145, 237, 255, 0.14);
+  border-radius: 10px;
+  background: #070a0f;
+}
+
+.checkout-order-preview img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  display: block;
+  object-fit: cover;
+}
+
 .checkout-order-item__meta {
   display: flex;
   flex-wrap: wrap;

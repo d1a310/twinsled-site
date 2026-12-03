@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  MessageCircle,
   Minus,
   Plus,
   ShoppingBag,
@@ -8,6 +9,11 @@ import {
 } from 'lucide-react'
 import { useCart } from '../../context/CartContext'
 import './Cart.css'
+
+const WHATSAPP_LINES = [
+  { label: 'WhatsApp 1', display: '0543 910 32 47', number: '905439103247' },
+  { label: 'WhatsApp 2', display: '0543 910 32 46', number: '905439103246' },
+]
 
 
 function getLineColor(item, index) {
@@ -24,14 +30,6 @@ function getLineFont(item, index) {
   }
 
   return null
-}
-
-function getLineText(item, index) {
-  if (Array.isArray(item.lines) && item.lines[index]) {
-    return item.lines[index]
-  }
-
-  return ''
 }
 
 function isCustomDesign(item) {
@@ -70,13 +68,13 @@ function Cart({
     )
   }
 
-  const sendWhatsApp = () => {
+  const sendWhatsApp = (phoneNumber = WHATSAPP_LINES[0].number) => {
     if (!cart.length) {
       return
     }
 
     const messageLines = [
-      'Merhaba, NEONLAB üzerinden sipariş vermek istiyorum.',
+      'Merhaba, TWINSLED üzerinden sipariş vermek istiyorum.',
       '',
     ]
 
@@ -125,13 +123,18 @@ function Cart({
         `Adet: ${item.quantity}`,
       )
 
+      if (item.previewUrl) {
+        messageLines.push(
+          `Canlı Önizleme: ${item.previewUrl}`,
+        )
+      }
 
       messageLines.push('')
     })
 
 
     window.open(
-      `https://wa.me/?text=${encodeURIComponent(
+      `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
         messageLines.join('\n'),
       )}`,
       '_blank',
@@ -159,7 +162,7 @@ function Cart({
       >
         <div className="cart-drawer__header">
           <div>
-            <span>NEONLAB / CART</span>
+            <span>TWINSLED / SEPET</span>
 
             <h2>Sepetin</h2>
           </div>
@@ -396,20 +399,33 @@ function Cart({
 
         {cart.length > 0 && (
           <div className="cart-drawer__footer">
+            <div className="cart-whatsapp-grid">
+              {WHATSAPP_LINES.map((line) => (
+                <button
+                  key={line.number}
+                  type="button"
+                  className="cart-checkout"
+                  onClick={() => sendWhatsApp(line.number)}
+                >
+                  <span>
+                    <MessageCircle size={15} />
+                    {line.label}
+                  </span>
+                  <small>{line.display}</small>
+                </button>
+              ))}
+            </div>
 
-            <button
-              type="button"
-              className="cart-checkout"
-              onClick={sendWhatsApp}
+            <a
+              href="/checkout"
+              className="cart-checkout-form"
             >
-              WhatsApp&apos;tan Sipariş Ver
-
-              <ArrowRight size={17} />
-            </button>
+              Adres Bilgileriyle Sipariş Formu
+              <ArrowRight size={15} />
+            </a>
 
             <p className="cart-footer-note">
-              Sipariş detaylarını WhatsApp üzerinden
-              birlikte netleştiriyoruz.
+              Sipariş detaylarını ve canlı önizleme linkini WhatsApp&apos;tan anında iletirsin.
             </p>
           </div>
         )}

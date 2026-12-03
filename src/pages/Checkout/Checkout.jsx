@@ -109,7 +109,7 @@ function Checkout() {
 
   const buildOrderMessage = () => {
     const lines = [
-      'Merhaba, NEONLAB üzerinden sipariş vermek istiyorum.',
+      'Merhaba, TWINSLED üzerinden sipariş vermek istiyorum.',
       '',
       '--- MÜŞTERİ BİLGİLERİ ---',
       `Ad Soyad: ${customer.name}`,
@@ -196,6 +196,12 @@ function Checkout() {
         `Tutar: ${formatPrice(item.totalPrice)}`,
       )
 
+      if (item.previewUrl) {
+        lines.push(
+          `Canlı Önizleme: ${item.previewUrl}`,
+        )
+      }
+
       lines.push('')
     })
 
@@ -247,7 +253,7 @@ function Checkout() {
             <Package size={28} />
           </div>
 
-          <span>NEONLAB / CHECKOUT</span>
+          <span>TWINSLED / SİPARİŞ</span>
 
           <h1>Sepetin boş.</h1>
 
@@ -280,7 +286,7 @@ function Checkout() {
             Alışverişe Dön
           </a>
 
-          <span>NEONLAB / CHECKOUT</span>
+          <span>TWINSLED / SİPARİŞ</span>
 
           <h1>
             Siparişini
@@ -527,6 +533,14 @@ function Checkout() {
 
                     {custom && (
                       <div className="checkout-order-custom">
+                        {item.image && (
+                          <div className="checkout-order-preview">
+                            <img
+                              src={item.image}
+                              alt={item.name}
+                            />
+                          </div>
+                        )}
                         {item.lines.map(
                           (
                             line,

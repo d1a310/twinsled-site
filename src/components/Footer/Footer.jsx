@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   MapPin,
   MessageCircle,
+  Phone,
   Sparkles,
 } from 'lucide-react'
 
@@ -65,7 +66,14 @@ function Footer() {
               onClick={() => goTo('/')}
               aria-label="TWINSLED ana sayfa"
             >
-              <span className="footer-logo-mark">T</span>
+              <span className="footer-logo-mark">
+                <img
+                  src="/twinsled-logo.png"
+                  alt=""
+                  className="footer-logo-img"
+                  draggable="false"
+                />
+              </span>
 
               <span className="footer-logo-text">
                 TWINSLED
@@ -81,32 +89,55 @@ function Footer() {
               <a
                 href="https://wa.me/905439103247"
                 target="_blank"
-                rel="noreferrer"
-                aria-label="WhatsApp"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp 1 (0543 910 32 47)"
+                title="WhatsApp 1: 0543 910 32 47"
                 className="footer-social"
               >
                 <MessageCircle size={18} />
               </a>
 
               <a
-                href="https://www.instagram.com/"
+                href="https://wa.me/905439103246"
                 target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp 2 (0543 910 32 46)"
+                title="WhatsApp 2: 0543 910 32 46"
                 className="footer-social"
               >
-                <span className="social-text">IG</span>
+                <Phone size={17} />
               </a>
 
               <a
-                href="https://www.facebook.com/"
+                href="https://www.instagram.com/twins.led/"
                 target="_blank"
-                rel="noreferrer"
-                aria-label="Facebook"
+                rel="noopener noreferrer"
+                aria-label="TWINSLED Instagram (@twins.led)"
+                title="Instagram: @twins.led"
                 className="footer-social"
               >
-                <span className="social-text">FB</span>
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
               </a>
+            </div>
+
+            <div className="footer-phones">
+              <a href="tel:+905439103247">0543 910 32 47</a>
+              <span>•</span>
+              <a href="tel:+905439103246">0543 910 32 46</a>
             </div>
           </div>
 

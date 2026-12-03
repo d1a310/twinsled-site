@@ -539,7 +539,7 @@ function Blog() {
             </div>
 
             <a
-              href="https://www.instagram.com/"
+              href="https://www.instagram.com/twins.led/"
               target="_blank"
               rel="noreferrer"
               className="blog-instagram"

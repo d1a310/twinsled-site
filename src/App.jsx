@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ShoppingCart } from 'lucide-react'
 
 import Cart from './components/Cart/Cart'
-import CartProvider from './context/CartContext'
+import CartProvider, { useCart } from './context/CartContext'
+import IntroSplash from './components/IntroSplash/IntroSplash'
 import Navbar from './components/Navbar/Navbar'
 import Footer from './components/Footer/Footer'
 
@@ -19,6 +20,7 @@ import Checkout from './pages/Checkout/Checkout'
 
 function AppContent() {
   const [cartOpen, setCartOpen] = useState(false)
+  const { totalItems } = useCart()
 
   const path = window.location.pathname.toLowerCase()
 
@@ -27,6 +29,7 @@ function AppContent() {
     path === '/checkout/'
 
   let page
+  let pageTitle = 'TWINSLED | Neon Tabela & Aydınlatma'
 
   // ANA SAYFA
   if (path === '/' || path === '') {
@@ -40,6 +43,7 @@ function AppContent() {
     path === '/urunler/'
   ) {
     page = <Products />
+    pageTitle = 'Ürünler | TWINSLED'
 
   // ÜRÜN DETAY
   } else if (
@@ -52,6 +56,7 @@ function AppContent() {
       .pop()
 
     page = <ProductDetail productId={productId} />
+    pageTitle = 'Ürün Detayı | TWINSLED'
 
   // KENDİN TASARLA
   } else if (
@@ -59,6 +64,7 @@ function AppContent() {
     path === '/designer/'
   ) {
     page = <Designer />
+    pageTitle = 'Kendin Tasarla | TWINSLED'
 
   // PROJELER
   } else if (
@@ -68,6 +74,7 @@ function AppContent() {
     path === '/projeler/'
   ) {
     page = <Projects />
+    pageTitle = 'Projeler | TWINSLED'
 
   // HAKKIMIZDA
   } else if (
@@ -77,6 +84,7 @@ function AppContent() {
     path === '/hakkimizda/'
   ) {
     page = <About />
+    pageTitle = 'Hakkımızda | TWINSLED'
 
   // BLOG
   } else if (
@@ -84,6 +92,7 @@ function AppContent() {
     path === '/blog/'
   ) {
     page = <Blog />
+    pageTitle = 'Blog | TWINSLED'
 
   // S.S.S.
   } else if (
@@ -93,6 +102,7 @@ function AppContent() {
     path === '/sss/'
   ) {
     page = <FAQ />
+    pageTitle = 'Sıkça Sorulan Sorular | TWINSLED'
 
   // İLETİŞİM
   } else if (
@@ -102,18 +112,27 @@ function AppContent() {
     path === '/iletisim/'
   ) {
     page = <Contact />
+    pageTitle = 'İletişim | TWINSLED'
 
   // CHECKOUT
   } else if (isCheckout) {
     page = <Checkout />
+    pageTitle = 'Siparişi Tamamla | TWINSLED'
 
   // TANIMSIZ SAYFA → ANA SAYFA
   } else {
     page = <Home />
   }
 
+  useEffect(() => {
+    document.title = pageTitle
+  }, [pageTitle])
+
   return (
     <>
+      {/* 3D NEON GİRİŞ EKRANI */}
+      {!isCheckout && <IntroSplash />}
+
       {/* NAVBAR */}
       <Navbar />
 
@@ -135,9 +154,14 @@ function AppContent() {
           type="button"
           className="global-cart-button"
           onClick={() => setCartOpen(true)}
-          aria-label="Sepeti aç"
+          aria-label={totalItems > 0 ? `Sepeti aç (${totalItems} ürün)` : 'Sepeti aç'}
         >
           <ShoppingCart size={22} />
+          {totalItems > 0 && (
+            <span className="global-cart-button__badge" aria-hidden="true">
+              {totalItems > 99 ? '99+' : totalItems}
+            </span>
+          )}
         </button>
       )}
     </>
