@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import './IntroSplash.css'
 
-const INTRO_STORAGE_KEY = 'twinsled_intro_seen'
 const INTRO_HOLD_MS = 2850
 const INTRO_EXIT_MS = 650
 
@@ -735,8 +734,7 @@ function shouldShowIntro() {
   if (typeof window === 'undefined') return false
 
   const params = new URLSearchParams(window.location.search)
-  const forceIntro = params.get('intro') === '1'
-  if (forceIntro) return true
+  if (params.get('intro') === '1') return true
   if (params.has('t')) return false
 
   const path = window.location.pathname.toLowerCase()
@@ -746,7 +744,25 @@ function shouldShowIntro() {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       return false
     }
-    return window.sessionStorage.getItem(INTRO_STORAGE_KEY) !== '1'
+
+    const navEntry = window.performance?.getEntriesByType?.('navigation')?.[0]
+    const navType = navEntry?.type
+
+    if (navType === 'reload') return true
+    if (navType === 'back_forward') return false
+
+    const referrer = document.referrer
+    if (referrer) {
+      try {
+        if (new URL(referrer).origin === window.location.origin) {
+          return false
+        }
+      } catch {
+        // Ignore malformed referrer
+      }
+    }
+
+    return true
   } catch {
     return true
   }
@@ -763,11 +779,6 @@ function IntroSplash() {
   const dismiss = useCallback(() => {
     if (exitStartedRef.current) return
     exitStartedRef.current = true
-    try {
-      window.sessionStorage.setItem(INTRO_STORAGE_KEY, '1')
-    } catch {
-      // Ignore storage access restrictions
-    }
     setExiting(true)
     exitTimerRef.current = window.setTimeout(() => {
       setVisible(false)

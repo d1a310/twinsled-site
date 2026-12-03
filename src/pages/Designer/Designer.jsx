@@ -46,7 +46,7 @@ const neonColors = [
   { name: 'Amber', value: '#ffb000', glow: '255,176,0' },
   { name: 'Kırmızı', value: '#ff304f', glow: '255,48,79' },
   { name: 'Pembe', value: '#ff4fd8', glow: '255,79,216' },
-  { name: 'Mor', value: '#b95cff', glow: '185,92,255' },
+  { name: 'Limon Sarısı', value: '#e8ff1a', glow: '232,255,26' },
   { name: 'Mavi', value: '#2997ff', glow: '41,151,255' },
   { name: 'Buz Mavisi', value: '#7fe9ff', glow: '127,233,255' },
   { name: 'Yeşil', value: '#4cff8f', glow: '76,255,143' },
