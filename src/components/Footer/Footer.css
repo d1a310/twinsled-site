@@ -614,8 +614,40 @@
 }
 
 .footer-bottom-links {
-  color: rgba(255, 255, 255, 0.21);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.28);
   text-transform: uppercase;
+}
+
+.footer-bottom-sep {
+  opacity: 0.45;
+}
+
+.footer-credit-link {
+  color: rgba(255, 255, 255, 0.42);
+  text-decoration: none;
+  text-transform: none;
+  letter-spacing: 0.05em;
+  transition: color 200ms ease, text-shadow 200ms ease;
+}
+
+.footer-credit-link strong {
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 600;
+  transition: color 200ms ease;
+}
+
+.footer-credit-link:hover {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.footer-credit-link:hover strong {
+  color: #54e8ff;
+  text-shadow: 0 0 12px rgba(84, 232, 255, 0.35);
 }
 
 .footer-top-button {

@@ -233,6 +233,16 @@ function Footer() {
 
           <div className="footer-bottom-links">
             <span>Neon • LED • Tasarım</span>
+            <span className="footer-bottom-sep" aria-hidden="true">•</span>
+            <a
+              href="https://www.esmora.com.tr/"
+              target="_blank"
+              rel="noopener"
+              title="ESMORA Yazılım — Kayseri Web Tasarım ve Yazılım"
+              className="footer-credit-link"
+            >
+              Designed by <strong>ESMORA Yazılım</strong>
+            </a>
           </div>
 
           <button
