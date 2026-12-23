@@ -241,7 +241,10 @@ function Footer() {
               title="ESMORA Yazılım — Kayseri Web Tasarım ve Yazılım"
               className="footer-credit-link"
             >
-              Designed by <strong>ESMORA Yazılım</strong>
+              <span className="footer-credit-dot" aria-hidden="true" />
+              <span className="footer-credit-prefix">Designed by</span>
+              <strong>ESMORA Yazılım</strong>
+              <ArrowUpRight size={12} className="footer-credit-arrow" />
             </a>
           </div>
 
