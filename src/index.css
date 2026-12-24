@@ -59,11 +59,16 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
-body {
+body,
+#root {
   min-width: 320px;
   min-height: 100vh;
+  overflow-x: clip;
+  max-width: 100%;
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
@@ -337,5 +342,73 @@ p {
 
   .section {
     padding: 64px 0;
+  }
+}
+
+/* =========================================================
+   2K (QHD 2560x1440) & 4K (UHD 3840x2160) WIDE DISPLAYS
+   ========================================================= */
+
+@media (min-width: 1920px) {
+  :root {
+    --container-width: 1440px;
+    --container-padding: 40px;
+  }
+
+  .home-container,
+  .footer-container,
+  .about-container,
+  .projects-container,
+  .contact-container,
+  .faq-container,
+  .blog-container {
+    width: min(1440px, calc(100% - 80px));
+  }
+}
+
+@media (min-width: 2400px) {
+  :root {
+    --container-width: 1560px;
+    --container-padding: 48px;
+  }
+
+  html {
+    font-size: 17px;
+  }
+
+  .home-container,
+  .navbar-inner,
+  .footer-container,
+  .about-container,
+  .projects-container,
+  .contact-container,
+  .faq-container,
+  .blog-container,
+  .products-container,
+  .designer {
+    width: min(1560px, calc(100% - 96px));
+  }
+
+  .home-hero {
+    min-height: clamp(720px, calc(100vh - 72px), 960px);
+  }
+}
+
+@media (min-width: 3200px) {
+  html {
+    font-size: 18px;
+  }
+
+  .home-container,
+  .navbar-inner,
+  .footer-container,
+  .about-container,
+  .projects-container,
+  .contact-container,
+  .faq-container,
+  .blog-container,
+  .products-container,
+  .designer {
+    width: min(1680px, calc(100% - 120px));
   }
 }

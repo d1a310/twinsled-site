@@ -15,7 +15,8 @@
 
 .home-hero {
   position: relative;
-  min-height: calc(100vh - 72px);
+  min-height: clamp(660px, calc(100vh - 72px), 920px);
+  padding-top: 72px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -115,12 +116,12 @@
 .home-hero__bg-word {
   position: absolute;
   left: 50%;
-  bottom: -6vw;
+  bottom: clamp(-90px, -4vw, -32px);
   z-index: -1;
   transform: translateX(-50%);
   white-space: nowrap;
   color: rgba(255,255,255,0.018);
-  font-size: clamp(150px, 23vw, 360px);
+  font-size: clamp(150px, 20vw, 340px);
   font-weight: 900;
   letter-spacing: -0.09em;
   line-height: 0.8;
@@ -188,14 +189,14 @@
 }
 
 .home-hero__rail--left {
-  left: 24px;
+  left: max(24px, calc(50% - 780px));
   bottom: 42px;
   transform: rotate(-90deg);
   transform-origin: left bottom;
 }
 
 .home-hero__rail--right {
-  right: 24px;
+  right: max(24px, calc(50% - 780px));
   bottom: 42px;
   transform: rotate(90deg);
   transform-origin: right bottom;
@@ -207,8 +208,8 @@
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(500px, 1.08fr);
   align-items: center;
-  gap: clamp(50px, 7vw, 110px);
-  padding: 70px 0 82px;
+  gap: clamp(44px, 5vw, 92px);
+  padding: 56px 0 76px;
 }
 
 .home-hero__content {
@@ -604,7 +605,7 @@
 
 .home-hero__bottom-brand {
   position: absolute;
-  right: 30px;
+  right: max(30px, calc(50% - 760px));
   bottom: 18px;
   color: rgba(255,255,255,0.16);
   font-size: 7px;
